@@ -1,0 +1,64 @@
+# Print Guard server settings. Installed to /etc/printguard/config.toml
+# After editing: sudo systemctl restart printguard
+
+[server]
+listen = "0.0.0.0"
+port = 8443
+# Address staff computers use to reach this server (must be in the certificate).
+public_url = "https://192.168.1.10:8443"
+tls_cert = "/etc/printguard/cert.pem"
+tls_key = "/etc/printguard/key.pem"
+database = "/var/lib/printguard/printguard.db"
+# Shared secret used once per computer to connect it. install.sh generates it.
+enroll_key = "CHANGE-ME"
+# History and logs are visible to administrators only. The built-in "admin" user always works.
+# To let more people in, list their ERP emails here; they sign in with their ERP password.
+admins = []
+# How long a document waits for a sign-in before it is cancelled.
+approval_timeout_seconds = 300
+# Delete history older than this many days. 0 = keep forever.
+retention_days = 0
+
+[archive]
+# Keep an encrypted copy of every document printed on a controlled printer.
+enabled = true
+path = "/var/lib/printguard/archive"
+key_file = "/etc/printguard/archive.key"
+# Copies are deleted after this many days, unless marked "Keep for investigation". 0 = never delete.
+keep_days = 90
+# Printing on controlled printers stops when the disk has less free space than this.
+min_free_mb = 2048
+# The built-in admin can open stored documents. Other administrators can only if listed here too.
+# Every time a document is opened, the person and their reason are logged.
+viewers = []
+# Shown to staff in the sign-in popup.
+notice = "A copy of this document is stored securely and may be reviewed by authorised staff."
+
+[erp]
+# The first values used. An administrator can change the link and rules on the Settings page,
+# and what is saved there wins.
+#
+# The verify link. Print Guard sends the email and password here for each check
+# and never stores the password.
+url = "https://erp.example.com/api/verify"
+format = "json"            # "json" or "form"
+email_field = "email"
+password_field = "password"
+timeout_seconds = 8
+# Set to true ONLY if the ERP has no HTTPS: passwords would cross the network unprotected.
+allow_http = false
+
+# How to recognise a successful login in the ERP's JSON reply (dots reach nested values).
+# With success_value: the field must equal it.  Without: the field must be present and not empty.
+success_field = "success"
+success_value = true
+# If your ERP signals failure purely by HTTP status (401/403/422), use this instead
+# and remove the two success_ lines:
+# success_by_status_only = true
+
+# Optional: where the staff member's name is in the reply.
+name_field = "user.name"
+
+# Optional fixed headers, for example an API key for the ERP.
+[erp.headers]
+# X-Api-Key = "..."

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print history</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login" class="login" hidden>
+  <h1>Print history</h1>
+  <p>For administrators only.</p>
+  <label>User name or ERP email<input name="email" autocapitalize="none" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <p class="error" role="alert"></p>
+  <button class="primary">Sign in</button>
+</form>
+<div id="main" hidden>
+  <header>
+    <strong>Print Guard</strong>
+    <nav>
+      <button data-tab="history">History</button>
+      <button data-tab="system" data-role="admin">Computers and printers</button>
+      <button data-tab="logins" data-role="admin">Failed sign-ins</button>
+      <button data-tab="audit">Audit log</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+    <button id="logout">Sign out</button>
+  </header>
+  <main>
+    <section id="history">
+      <form id="filters">
+        <label class="grow">Search<input name="q" placeholder="Person, document, computer, location, IP or group"></label>
+        <label>Status<select name="status">
+          <option value="">All</option><option value="printed">Printed</option><option value="pending">Waiting for sign-in</option>
+          <option value="approved">Waiting for printer</option><option value="printing">Printing</option>
+          <option value="denied">Declined</option><option value="expired">Timed out</option>
+          <option value="cancelled">Cancelled</option><option value="failed">Failed</option></select></label>
+        <label>Printer<select name="printer"><option value="">All</option></select></label>
+        <label>From<input name="date_from" type="date"></label>
+        <label>To<input name="date_to" type="date"></label>
+        <label class="check"><input name="on_hold" type="checkbox" value="true">Kept for investigation</label>
+        <a id="export" class="button">Export CSV</a>
+      </form>
+      <p id="totals"></p>
+      <div class="scroll" id="by-printer"><table>
+        <thead><tr><th>Printer</th><th>Group</th><th>Printer IP</th><th class="num">People</th><th class="num">Documents printed</th><th class="num">Pages printed</th></tr></thead>
+        <tbody></tbody></table></div>
+      <h2>Documents</h2>
+      <div class="scroll" id="docs"><table>
+        <thead><tr><th>Time</th><th>Person</th><th>Document</th><th class="num">Pages</th><th>Printer</th><th>Computer</th><th>IP address</th><th>Status</th></tr></thead>
+        <tbody></tbody></table></div>
+      <div class="pager"><button data-move="-1">Newer</button><span></span><button data-move="1">Older</button></div>
+    </section>
+    <section id="system" hidden>
+      <p id="spooler" class="warning" hidden>The print system on the server is not responding, so nothing can print. Check the CUPS service.</p>
+      <p id="space" class="warning" hidden>The server is almost out of disk space, so printing on controlled printers is stopped. Free some space.</p>
+      <div class="row"><h2>Computers</h2><a class="button" href="/api/admin/setup-file">Download setup file</a></div>
+      <p>To connect a computer, install the app from the <a href="/install">install page</a> and open the setup file in it. Keep the setup file private.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Computer</th><th>Computer user</th><th>Location</th><th>IP address</th><th>System</th><th>App</th><th></th></tr></thead>
+        <tbody></tbody></table></div>
+      <h2>Printers</h2><ul id="printers"></ul>
+      <h2>Stored documents</h2><p id="storage"></p>
+    </section>
+    <section id="logins" hidden>
+      <p>The latest 200 sign-ins that were refused.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>Email entered</th><th>Why</th><th>Where</th><th>Computer</th><th>IP address</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+    <section id="audit" hidden>
+      <p>What administrators and the system did. The latest 500 entries; nothing here can be edited.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>Who</th><th>Action</th><th>On</th><th>Details</th><th>IP address</th></tr></thead>
+        <tbody></tbody></table></div>
+    </section>
+    <section id="settings" class="narrow" hidden>
+      <form id="settings-form" class="stack">
+        <h2>Verify link</h2>
+        <p>Print Guard sends the staff member's email and password to this ERP address to check them.</p>
+        <label>Verify link<input name="url" type="url" required></label>
+        <div class="pair"><label>Email is sent as<input name="email_field" required></label>
+          <label>Password is sent as<input name="password_field" required></label></div>
+        <div class="pair"><label>Field that shows a correct sign-in<input name="success_field" placeholder="success"></label>
+          <label>Its value (empty: any value)<input name="success_value" placeholder="true"></label></div>
+        <label class="check"><input name="success_by_status_only" type="checkbox">The ERP only uses the HTTP status code (200 correct, 401 wrong)</label>
+        <label>Field with the person's name<input name="name_field" placeholder="user.name"></label>
+        <fieldset><legend>Test before saving</legend>
+          <div class="pair"><label>ERP email<input name="test_email" autocomplete="off"></label>
+            <label>ERP password<input name="test_password" type="password" autocomplete="off"></label></div>
+          <button type="button" id="test-link">Test</button>
+          <p id="test-result" role="status"></p><pre id="test-reply" hidden></pre>
+        </fieldset>
+        <h2>Staying signed in</h2>
+        <label>Minutes without printing before staff must sign in again (0: always ask)<input name="stay_minutes" type="number" min="0" max="240" required></label>
+        <label>Your password, to confirm<input name="password" type="password" autocomplete="off" required></label>
+        <p class="error" role="alert"></p><p class="good" role="status"></p>
+        <div><button class="primary">Save settings</button></div>
+      </form>
+      <form id="password-form" class="stack" hidden>
+        <h2>Admin password</h2>
+        <label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+        <label>New password, 12 characters or more<input name="new" type="password" minlength="12" autocomplete="new-password" required></label>
+        <p class="error" role="alert"></p><p class="good" role="status"></p>
+        <div><button>Change password</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+<dialog id="record" class="record">
+  <h2></h2>
+  <dl></dl>
+  <form id="open-form">
+    <p id="copy-state"></p>
+    <div id="with-reason">
+      <label>Reason (saved in the audit log)<input name="reason" minlength="5" maxlength="500" required autocomplete="off"></label>
+    </div>
+    <p class="error" role="alert"></p>
+    <div class="actions"><button value="hold" id="hold"></button><button value="open" id="open" class="primary">Open document</button></div>
+  </form>
+  <div class="actions"><button id="close-record">Close</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
