@@ -17,6 +17,8 @@ First version.
 - Built-in admin account, and a settings page to change and test the ERP verify link
 - Desktop app for Windows and macOS, and an install page for staff
 - Backup, verification and health check commands
+- Guides with pictures, including one for staff
+- Apache 2.0 licence
 
 [Unreleased]: https://github.com/golam-sorwar/Print-Guard/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/golam-sorwar/Print-Guard/releases/tag/v0.1.0

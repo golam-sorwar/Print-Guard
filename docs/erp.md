@@ -14,6 +14,9 @@ This works without changes:
 
 On the **Settings** page, use **Test before saving** once with a correct and once with a wrong password. It shows the
 reply with every value hidden, so the result is safe to share. `sudo printguard check-erp` does the same on the server.
+
+<img src="images/settings.png" width="620" alt="Settings page with the verify link, its fields and a successful test">
+
 Then fill in:
 
 | If a correct sign-in... | Fill in |

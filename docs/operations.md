@@ -22,7 +22,11 @@ whether a password was entered for each document. A person removed from the ERP 
 ## If something happens
 
 1. Find the print on the **History** page by person, document, printer, computer, IP or date.
-2. Click the document name. Enter a reason and choose **Keep for investigation**, so the record and the
+2. Click the document name.
+
+   <img src="images/record.png" width="520" alt="One print record with person, printer, computer, a reason field and buttons to keep or open the document">
+
+   Enter a reason and choose **Keep for investigation**, so the record and the
    copy are not deleted when their time is up.
 3. Open the document if needed. The reason is saved in the audit log.
 4. Export the matching history with **Export CSV**.

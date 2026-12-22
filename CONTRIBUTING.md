@@ -7,6 +7,10 @@
 4. Add a line under *Unreleased* in `CHANGELOG.md` if users or administrators will notice the change.
 5. Open a pull request into `main`. Tests must pass.
 
+Be kind and assume good intent. Comments that insult or harass people are removed.
+
+By contributing, you agree that your work is published under the [Apache License 2.0](LICENSE).
+
 ## Commit messages
 
 [Conventional Commits](https://www.conventionalcommits.org): `type: what changed`, for example
@@ -25,3 +29,5 @@ Add `!` when administrators must do something, such as `feat!: rename the archiv
 
 Follow the code around you. Comments say why, not what. Text for users is short and in plain words. Prefer Ubuntu's own
 Python packages, and avoid new dependencies.
+
+Using Claude Code or another AI tool? Its instructions are in [CLAUDE.md](CLAUDE.md). You are responsible for what you submit.

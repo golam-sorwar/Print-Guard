@@ -18,6 +18,20 @@ Both run on GitHub for every push (`.github/workflows/test.yml`).
 Use the Python libraries that Ubuntu 24.04 ships, not newer ones from pip: the server installs from Ubuntu so that
 security updates arrive with the system.
 
+## Guides and pictures
+
+Guides are plain Markdown in `docs/`, shown by GitHub. There is no separate site to build or keep running.
+
+- Change the guide in the same pull request as the code. One topic has one home; link to it instead of repeating it.
+- A new guide goes in the table in [docs/README.md](README.md).
+- The pictures are drawn from the real pages with invented data. After changing a page, redraw them:
+
+      npm install --no-save playwright && npx playwright install chromium
+      node docs/make-images.js
+
+- `python3 docs/check.py` finds broken links, missing or unused pictures and unlisted guides. GitHub runs it on every push.
+- Diagrams are Mermaid text, so they can be edited without a drawing program.
+
 ## Build the apps
 
 | | Command in `desktop-app/` | Where |
@@ -50,6 +64,18 @@ Tags are the version with a `v` in front (`v0.1.0`), annotated, on `main` only, 
 GitHub tests, builds both installers, and publishes a release with the installers, `print-guard-server.tar.gz` and
 checksums. The server package includes the installers, so after `sudo ./install.sh` staff get the new version at
 `/install`.
+
+## Regular maintenance
+
+| When | What |
+|---|---|
+| Monthly | Dependabot opens up to two pull requests: one for the desktop app, one for GitHub Actions. Merge them when the checks pass. For a new major version, read its release notes first |
+| Monthly | Answer open issues, and close those that are done |
+| When Dependabot reports a security problem | Update, then publish a patch version |
+| Every few months | Check that the Electron version is still supported (electronjs.org), and release if not |
+| Before each release | Try the installers on a real Windows computer and a real Mac |
+
+A pull request that touches `desktop-app/` or the release workflow also builds both installers, without publishing them.
 
 ## Changing the database
 
