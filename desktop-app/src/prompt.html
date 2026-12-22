@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in to print</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'"><link rel="stylesheet" href="style.css"></head>
+<body><form id="form">
+  <h1>Sign in to print</h1>
+  <ul id="list" aria-label="Documents waiting"></ul>
+  <label class="field">ERP email<input id="email" type="email" autocomplete="off" required autofocus></label>
+  <label class="field">ERP password<input id="password" type="password" autocomplete="off" required></label>
+  <p id="error" class="error" role="alert" hidden></p>
+  <p id="notice" class="soft small"></p>
+  <p id="left" class="soft"></p>
+  <p id="stay-note" class="soft small"></p>
+  <div class="actions"><button type="button" id="deny">Don't print</button><span class="gap"></span>
+    <button class="primary" id="print">Print and sign out</button><button id="stay" value="stay">Print and stay signed in</button></div>
+</form><p id="done" class="done" role="status" hidden></p><script src="prompt.js"></script></body></html>

@@ -1,0 +1,38 @@
+{
+  "name": "print-guard",
+  "productName": "Print Guard",
+  "version": "0.1.0",
+  "description": "ERP sign-in for printing on company computers",
+  "author": "Print Guard contributors",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win dir --x64 && node installer/build-windows.js",
+    "build:mac": "electron-builder --mac pkg --universal"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "internal.printguard.agent",
+    "files": [
+      "src/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "artifactName": "PrintGuard-${version}.${ext}",
+    "win": {
+      "target": "dir"
+    },
+    "mac": {
+      "category": "public.app-category.business",
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    }
+  }
+}

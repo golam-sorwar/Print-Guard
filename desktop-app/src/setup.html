@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Set up Print Guard</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'"><link rel="stylesheet" href="style.css"></head>
+<body><form id="form">
+  <h1>Set up Print Guard</h1>
+  <p class="soft">IT does this once per computer. Get the setup file from the print history page, under Computers and printers.</p>
+  <div><button type="button" id="choose">Choose setup file</button> <span id="server" class="soft"></span></div>
+  <label class="field">Location of this computer<input id="location" maxlength="200" placeholder="Dublin office, 2nd floor" required></label>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div class="actions"><button class="primary" id="connect" disabled>Connect</button></div>
+</form><p id="done" class="done" role="status" hidden>This computer is connected.</p><script src="setup.js"></script></body></html>
