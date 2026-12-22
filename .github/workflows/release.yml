@@ -48,7 +48,8 @@ jobs:
         with: { path: server/apps, merge-multiple: true }
       - name: Package
         run: |
-          mkdir -p out && cp server/apps/* out/
+          # Same file names in every release, so links to the latest download never change.
+          mkdir -p out && cp server/apps/*.exe out/PrintGuard-Windows.exe && cp server/apps/*.pkg out/PrintGuard-macOS.pkg
           tar -czf out/print-guard-server.tar.gz --transform 's,^,print-guard-server/,' \
             --exclude='server/tests' --exclude='__pycache__' server client-setup docs README.md CHANGELOG.md LICENSE NOTICE
           cd out && sha256sum * > SHA256SUMS.txt
@@ -57,6 +58,5 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/v')
         run: |
           gh release create "$GITHUB_REF_NAME" out/* --title "Print Guard $GITHUB_REF_NAME" \
-          --notes "$(awk -v v="## [${GITHUB_REF_NAME#v}]" 'index($0,v)==1{p=1;next} /^## \[|^\[/{p=0} p' CHANGELOG.md)" \
-          $([[ $GITHUB_REF_NAME == v0.* ]] && echo --prerelease)
+          --notes "$(awk -v v="## [${GITHUB_REF_NAME#v}]" 'index($0,v)==1{p=1;next} /^## \[|^\[/{p=0} p' CHANGELOG.md)" --latest --verify-tag
         env: { GH_TOKEN: "${{ github.token }}" }

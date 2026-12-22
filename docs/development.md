@@ -61,8 +61,8 @@ Tags are the version with a `v` in front (`v0.1.0`), annotated, on `main` only, 
        git switch main && git pull
        git tag -a v0.2.0 -m "Print Guard 0.2.0" && git push origin v0.2.0
 
-GitHub tests, builds both installers, and publishes a release with the installers, `print-guard-server.tar.gz` and
-checksums. The server package includes the installers, so after `sudo ./install.sh` staff get the new version at
+GitHub tests, builds both installers, and publishes a release with `PrintGuard-Windows.exe`, `PrintGuard-macOS.pkg`,
+`print-guard-server.tar.gz` and checksums. The names never change, so the download links in the README always give the latest. The server package includes the installers, so after `sudo ./install.sh` staff get the new version at
 `/install`.
 
 ## Regular maintenance

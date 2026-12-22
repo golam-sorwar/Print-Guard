@@ -3,6 +3,7 @@
 ERP sign-in, history and document storage for company printers, on Windows and macOS.
 
 [![Test](https://github.com/golam-sorwar/Print-Guard/actions/workflows/test.yml/badge.svg)](https://github.com/golam-sorwar/Print-Guard/actions/workflows/test.yml)
+[![Version](https://img.shields.io/github/v/release/golam-sorwar/Print-Guard?label=version)](https://github.com/golam-sorwar/Print-Guard/releases/latest)
 [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
 
 Print on a controlled printer, and this opens on your computer. Nothing prints until the ERP accepts the sign-in.
@@ -38,12 +39,17 @@ The server decides, not the popup. Closing or removing the app only means nothin
 > **Status: 0.1, early version.** Tested end to end on Ubuntu 24.04 with a real print system and stand-in printers and ERP.
 > Not yet proven on Windows, macOS or physical printers. Pilot it on one computer first.
 
-## Get the apps
+## Download
 
-| For | Where |
+| | Latest version |
 |---|---|
-| Staff | `https://YOUR-SERVER:8443/install` (Windows and Mac download buttons) |
-| IT | The **Releases** page of this repository: installers, server package and checksums |
+| Windows 10 and 11 | [PrintGuard-Windows.exe](https://github.com/golam-sorwar/Print-Guard/releases/latest/download/PrintGuard-Windows.exe) |
+| macOS (Apple and Intel) | [PrintGuard-macOS.pkg](https://github.com/golam-sorwar/Print-Guard/releases/latest/download/PrintGuard-macOS.pkg) |
+| Server, Ubuntu 24.04 (includes both apps) | [print-guard-server.tar.gz](https://github.com/golam-sorwar/Print-Guard/releases/latest/download/print-guard-server.tar.gz) |
+
+[All versions, notes and checksums](https://github.com/golam-sorwar/Print-Guard/releases). Set up the server first: the apps need it.
+Once it runs, staff can get the app from `https://YOUR-SERVER:8443/install`. The installers are not signed yet, so Windows and
+macOS [show a warning](docs/install-computers.md#security-warnings-on-install).
 
 ## Guides
 

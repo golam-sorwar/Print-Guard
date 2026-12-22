@@ -6,7 +6,13 @@ kept for 90 days, allow 100 GB or more and check real use after the first week.
 
 ## 1. Server
 
-Download `print-guard-server.tar.gz` from Releases, unpack it, and run:
+Download and unpack the latest version:
+
+    wget https://github.com/golam-sorwar/Print-Guard/releases/latest/download/print-guard-server.tar.gz
+    tar -xzf print-guard-server.tar.gz
+
+To check the download, compare `sha256sum print-guard-server.tar.gz` with `SHA256SUMS.txt` on the
+[release page](https://github.com/golam-sorwar/Print-Guard/releases/latest). Then run:
 
     cd print-guard-server/server
     sudo ./install.sh 192.168.1.10 https://erp.example.com/api/verify
