@@ -6,8 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [0.1.0] - 2026-12-22
 
-First version, for trying out. Tested end to end on Ubuntu 24.04 with stand-in printers and ERP, but not yet on real Windows
-or Mac computers or physical printers. Start with one computer. The installers are not signed, so Windows and macOS show a warning.
+First version, for trying out. Tested end to end on Ubuntu 24.04 with stand-in printers and ERP, but not yet on real Windows or Mac computers or physical printers. Start with one computer. The installers are not signed, so Windows and macOS show a warning.
 
 ### Added
 - ERP sign-in before anything prints on a controlled printer; other printers are not affected
