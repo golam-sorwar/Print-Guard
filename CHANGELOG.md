@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [0.1.0] - 2026-12-22
 
-First version, for trying out. Tested end to end on Ubuntu 24.04 with stand-in printers and ERP, but not yet on real Windows or Mac computers or physical printers. Start with one computer. The installers are not signed, so Windows and macOS show a warning.
+First public version. An early release for trying out: start with one computer.
 
 ### Added
 - ERP sign-in before anything prints on a controlled printer; other printers are not affected
@@ -19,6 +19,10 @@ First version, for trying out. Tested end to end on Ubuntu 24.04 with stand-in p
 - Backup, verification and health check commands
 - Guides with pictures, including one for staff
 - Apache 2.0 licence
+
+### Known limitations
+- Tested end to end on Ubuntu 24.04 with stand-in printers and ERP, but not yet on real Windows or Mac computers or physical printers
+- The installers are not signed, so Windows and macOS show a warning
 
 [Unreleased]: https://github.com/golam-sorwar/Print-Guard/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/golam-sorwar/Print-Guard/releases/tag/v0.1.0

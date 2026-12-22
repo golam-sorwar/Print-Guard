@@ -9,10 +9,22 @@
 
 ## Install
 
+You need an always-on Ubuntu 24.04 server on the same network as the printers, and an ERP that can check an email and password over a web link.
+
 1. [Set up the server and printers](https://github.com/golam-sorwar/Print-Guard/blob/TAG/docs/install-server.md). The apps do nothing without it.
 2. [Connect your ERP](https://github.com/golam-sorwar/Print-Guard/blob/TAG/docs/erp.md).
 3. [Set up the computers](https://github.com/golam-sorwar/Print-Guard/blob/TAG/docs/install-computers.md).
 
-To update a server, unpack the new version and run `sudo ./install.sh` in `print-guard-server/server`. Settings and history are kept.
+**Updating a server:** unpack the new version and run `sudo ./install.sh` in `print-guard-server/server`. Settings and history are kept.
 
-[All guides](https://github.com/golam-sorwar/Print-Guard/blob/TAG/docs/README.md) · [Report a problem](https://github.com/golam-sorwar/Print-Guard/issues) · [Report a security problem privately](https://github.com/golam-sorwar/Print-Guard/blob/TAG/SECURITY.md)
+## Check a download
+
+Compare the result with the matching line in `SHA256SUMS.txt`. Capital or small letters make no difference.
+
+| On | Command |
+|---|---|
+| Windows (PowerShell) | `Get-FileHash PrintGuard-Windows.exe` |
+| macOS | `shasum -a 256 PrintGuard-macOS.pkg` |
+| Ubuntu | `sha256sum print-guard-server.tar.gz` |
+
+[Full changelog](https://github.com/golam-sorwar/Print-Guard/blob/TAG/CHANGELOG.md) · [All guides](https://github.com/golam-sorwar/Print-Guard/blob/TAG/docs/README.md) · [Report a problem](https://github.com/golam-sorwar/Print-Guard/issues) · [Report a security problem privately](https://github.com/golam-sorwar/Print-Guard/blob/TAG/SECURITY.md)

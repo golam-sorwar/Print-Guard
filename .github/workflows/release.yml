@@ -60,7 +60,7 @@ jobs:
           # The release already exists when the tag was made on GitHub's "New release" page.
           tag=$GITHUB_REF_NAME
           notes="$(awk -v v="## [${tag#v}]" 'index($0,v)==1{p=1;next} /^## \[|^\[/{p=0} p' CHANGELOG.md)"
-          notes+=$'\n\n'"$(sed "s/TAG/$tag/g" .github/release-downloads.md)"
+          notes+=$'\n\n'"$(sed "s/TAG/$tag/g" .github/release-notes.md)"
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Print Guard $tag" --verify-tag
           gh release upload "$tag" out/* --clobber
           gh release edit "$tag" --title "Print Guard $tag" --notes "$notes" --latest
