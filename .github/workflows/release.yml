@@ -1,8 +1,10 @@
-# Push a tag such as v1.2.0 to publish. "Run workflow" builds the same files without publishing.
+# Push a tag such as v1.2.0 to publish. "Run workflow" builds the same files without publishing, and so does
+# a pull request that could break the build.
 name: Release
 on:
   push: { tags: ["v*"] }
   workflow_dispatch:
+  pull_request: { paths: [".github/workflows/release.yml", "desktop-app/**"] }
 permissions: { contents: read }
 jobs:
   version:
@@ -48,7 +50,7 @@ jobs:
         run: |
           mkdir -p out && cp server/apps/* out/
           tar -czf out/print-guard-server.tar.gz --transform 's,^,print-guard-server/,' \
-            --exclude='server/tests' --exclude='__pycache__' server client-setup docs README.md CHANGELOG.md
+            --exclude='server/tests' --exclude='__pycache__' server client-setup docs README.md CHANGELOG.md LICENSE NOTICE
           cd out && sha256sum * > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with: { name: release-files, path: out }

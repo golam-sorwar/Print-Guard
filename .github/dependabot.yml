@@ -1,8 +1,13 @@
+# One pull request a month for each group, instead of one for every package.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /desktop-app
     schedule: { interval: monthly }
+    groups: { desktop-app: { patterns: ["*"] } }
+    commit-message: { prefix: build }
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups: { github-actions: { patterns: ["*"] } }
+    commit-message: { prefix: ci }
