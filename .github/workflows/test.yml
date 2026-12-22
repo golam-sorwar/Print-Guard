@@ -1,0 +1,28 @@
+name: Test
+on:
+  push: { branches: ["**"] }
+  pull_request:
+  workflow_call:
+permissions: { contents: read }
+jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-cups python3-fastapi python3-uvicorn python3-httpx python3-pypdf \
+            python3-cryptography python3-pil python3-pytest ghostscript
+      - run: /usr/bin/python3 -m pytest server/tests
+  full:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npx install-electron
+        working-directory: desktop-app
+      - run: npm install --no-save playwright && sudo env "PATH=$PATH" npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y xvfb && sudo tests/e2e/setup.sh --disposable
+      - run: sudo env "PATH=$PATH" xvfb-run -a node tests/e2e/run.js
