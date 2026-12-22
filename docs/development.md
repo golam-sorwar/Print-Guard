@@ -49,7 +49,7 @@ Guides are plain Markdown in `docs/`, shown by GitHub. There is no separate site
 | New feature | 0.1.1 to 0.2.0 |
 | Admins must change something when updating (after 1.0) | 1.4.0 to 2.0.0 |
 
-Tags are the version with a `v` in front (`v0.1.0`), annotated, on `main` only, and never moved. The version lives in
+Tags are the version with a `v` in front (`v0.1.0`), on `main` only, and never moved. The version lives in
 `desktop-app/package.json`; the release stops if the tag does not match it or `CHANGELOG.md` has no entry.
 
 ## Release
@@ -60,6 +60,9 @@ Tags are the version with a `v` in front (`v0.1.0`), annotated, on `main` only, 
 
        git switch main && git pull
        git tag -a v0.2.0 -m "Print Guard 0.2.0" && git push origin v0.2.0
+
+   Or on GitHub: **Releases > Draft a new release**, type the new tag `v0.2.0`, target `main`, and publish. The files and
+   notes are added when the build finishes.
 
 GitHub tests, builds both installers, and publishes a release with `PrintGuard-Windows.exe`, `PrintGuard-macOS.pkg`,
 `print-guard-server.tar.gz` and checksums. The names never change, so the download links in the README always give the latest. The server package includes the installers, so after `sudo ./install.sh` staff get the new version at
