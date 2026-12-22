@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-*
+printguard-setup.json
+server/apps/
+archive.key
+*.pem
