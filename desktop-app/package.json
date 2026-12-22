@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "ERP sign-in for printing on company computers",
   "author": "Print Guard contributors",
+  "license": "Apache-2.0",
   "private": true,
   "main": "src/main.js",
   "scripts": {
